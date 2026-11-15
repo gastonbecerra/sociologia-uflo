@@ -1,8 +1,8 @@
 {
   "app": "nuestra-ia",
   "source_repository": "https://github.com/gastonbecerra/nuestra-ia",
-  "source_commit": "40bb8328f0c790e10ec801be352abdcee2d62a65",
+  "source_commit": "17ab66b2675c6be3a98b87159f83ad070a84ed95",
   "data_version": "22d7cf0ef8e9",
   "casos": 172,
-  "exported_at": "2026-11-15T23:01:44.604Z"
+  "exported_at": "2026-11-15T23:10:43.476Z"
 }
