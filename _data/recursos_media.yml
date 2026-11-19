@@ -80,6 +80,11 @@
       fecha: "2026-11-5"
       yt_id: "am01I6DBMGY"
 
+    - id: bienestar2
+      titulo: "IA y Bienestar #2: Exploraciones en psicología y sociología desde Argentina y Chile"
+      descripcion: "Conversatorio con Dr. Edgardo Toro y Dr. Cristobal Guerra (UST, Chile), y Generación x el Desarrollo (Argentina)."
+      fecha: "2026-11-17"
+      yt_id: "kPWR8Fz1Y6U"
 
 - id: metodos_csc
   titulo: "Métodos y ciencias sociales computacionales"
