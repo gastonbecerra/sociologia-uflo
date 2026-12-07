@@ -7,7 +7,7 @@
   <meta name="description"
     content="Una exploración de referencias a la Sociología en 4.145 noticias de cuatro medios argentinos.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Sociología en los medios">
+  <meta property="og:title" content="La presencia de la Sociología en 4 medios digitales">
   <meta property="og:description"
     content="Una exploración de referencias a la Sociología en 4.145 noticias de cuatro medios argentinos.">
   <meta property="og:url" content="https://www.recursossociologicos.ar/sociologia4medios">
@@ -17,11 +17,12 @@
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="es_AR">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Sociología en los medios">
+  <meta name="twitter:title" content="La presencia de la Sociología en 4 medios digitales">
   <meta name="twitter:description"
     content="Una exploración de referencias a la Sociología en 4.145 noticias de cuatro medios argentinos.">
   <meta name="twitter:image"
     content="https://www.recursossociologicos.ar/sociologia4medios/social-preview.png">
+  <link rel="icon" type="image/png" href="recursossociologicos-logo.png">
   <style>
     :root {
       --ink: #21172d;
@@ -263,6 +264,7 @@
       color: var(--ink);
       font-size: 11px;
     }
+    .heat-cell::before { content: ""; }
     .heat-cell.empty { color: #bbb; background: #f4f1f6; }
     .topic-row { display: grid; grid-template-columns: 42px 1fr 72px; gap: 10px; align-items: center; margin: 12px 0; }
     .topic-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -379,6 +381,25 @@
     }
     @media (max-width: 480px) {
       .metrics, .comparison { grid-template-columns: 1fr; }
+    }
+    @media (orientation: portrait) and (max-width: 700px) {
+      .heatmap { gap: 16px; }
+      .heat-row { grid-template-columns: 1fr; min-width: 0; gap: 5px; }
+      .heat-row:first-child { display: none; }
+      .heat-row:not(:first-child) .heat-label {
+        margin-top: 4px;
+        font-weight: 700;
+      }
+      .heat-row:not(:first-child) .heat-cell {
+        min-height: 30px;
+        justify-content: space-between;
+        padding: 0 12px;
+      }
+      .heat-row:not(:first-child) .heat-cell::before {
+        content: attr(data-month);
+        color: var(--muted);
+        font-weight: 700;
+      }
     }
   </style>
 </head>
@@ -506,7 +527,6 @@
           ${metric("Noticias", metrics.noticias)}
           ${metric("Palabras", metrics.palabras)}
           ${metric("Menciones", mentions)}
-          ${metric("Párrafos", metrics.parrafos)}
         </div>
         <div class="panel">
           <h3>Composición por medio</h3>
@@ -550,9 +570,12 @@
         const cells = months.map((label, index) => {
           const key = `${year}-${String(index + 1).padStart(2, "0")}`;
           const value = lookup[key];
-          if (value === undefined) return `<div class="heat-cell empty">–</div>`;
+          if (value === undefined) {
+            return `<div class="heat-cell empty" data-month="${label}">–</div>`;
+          }
           const opacity = .12 + (value / max) * .88;
-          return `<div class="heat-cell" title="${key}: ${fmt(value)} noticias"
+          return `<div class="heat-cell" data-month="${label}"
+            title="${key}: ${fmt(value)} noticias"
             style="background:rgba(107,27,207,${opacity})">${fmt(value)}</div>`;
         }).join("");
         return `<div class="heat-row"><div class="heat-label">${year}</div>${cells}</div>`;
