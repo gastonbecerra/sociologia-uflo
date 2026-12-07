@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sociología en los medios</title>
+  <style>
+    :root {
+      --ink: #21172d;
+      --muted: #756b80;
+      --line: #e6dff0;
+      --accent: #6b1bcf;
+      --soft: #f5efff;
+      --warning: #92400e;
+      --warning-bg: #fffbeb;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: linear-gradient(145deg, #160d20, #35105f 70%, #6b1bcf);
+      font: 15px/1.45 "Open Sans", -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+    }
+    main { max-width: 920px; min-height: 100vh; margin: auto; padding: 24px 18px 36px; }
+    .story {
+      min-height: calc(100vh - 60px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: white;
+      border-radius: 24px;
+      padding: clamp(28px, 7vw, 72px);
+      box-shadow: 0 22px 70px #0b061244;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 780px; font-size: clamp(38px, 8vw, 72px); line-height: 1; }
+    h2 { max-width: 820px; font-size: clamp(28px, 5vw, 44px); line-height: 1.1; }
+    h3 { margin-bottom: 10px; }
+    .lead { max-width: 720px; color: var(--muted); font-size: 20px; }
+    .muted, .note { color: var(--muted); }
+    .period { margin-top: 26px; color: var(--muted); }
+    .status {
+      display: inline-block;
+      width: fit-content;
+      margin: 0 0 18px;
+      padding: 7px 10px;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      color: var(--warning);
+      background: var(--warning-bg);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 28px 0;
+    }
+    .metric {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--soft);
+    }
+    .metric-label { display: block; color: var(--muted); font-size: 13px; }
+    .metric-value {
+      display: block;
+      margin-top: 4px;
+      color: var(--accent);
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .panel {
+      margin-top: 24px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .llm-panels {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .llm-panels .panel { margin-top: 24px; }
+    .secondary-button {
+      margin-top: 18px;
+      padding: 9px 13px;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      color: var(--accent);
+      background: white;
+      cursor: pointer;
+    }
+    .share-box {
+      margin-top: 28px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--soft);
+    }
+    .share-box h3 { margin-bottom: 6px; }
+    .share-box p { margin-bottom: 14px; color: var(--muted); }
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .share-actions a, .share-actions button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 8px 12px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      color: var(--accent);
+      background: white;
+      font: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .share-actions a:hover, .share-actions button:hover {
+      background: white;
+      box-shadow: 0 3px 10px #21172d18;
+    }
+    .share-status {
+      min-height: 20px;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .author-legend {
+      display: flex;
+      gap: 18px;
+      margin: 18px 0 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .author-legend span::before {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin-right: 5px;
+      border-radius: 50%;
+      content: "";
+    }
+    .author-legend .full::before { background: var(--accent); }
+    .author-legend .surname::before { background: #f08a4b; }
+    .author-toggle {
+      display: flex;
+      gap: 8px;
+      margin: 18px 0 8px;
+    }
+    .author-toggle button.active {
+      color: white;
+      background: var(--accent);
+    }
+    .author-chart-row {
+      margin: 18px 0;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .author-chart-name {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+    }
+    .author-bar-line {
+      display: grid;
+      grid-template-columns: 1fr 34px;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .author-bar-track {
+      height: 8px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: #eee;
+    }
+    .author-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+    }
+    .author-bar-fill.completo { background: var(--accent); }
+    .author-bar-fill.apellido { background: #f08a4b; }
+    .bar-row, .mention-row { margin: 18px 0; }
+    .bar-header, .mention-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .bar-track, .lexical-track, .topic-track {
+      height: 9px;
+      margin-top: 5px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: #eee;
+    }
+    .bar-fill, .lexical-fill, .topic-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--accent);
+    }
+    .mention-label { font-weight: 700; }
+    .mention-detail { margin-top: 4px; color: var(--muted); font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 7px 3px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { color: var(--muted); font-size: 12px; }
+    td:last-child, th:last-child { text-align: right; }
+    .heatmap { display: grid; gap: 5px; margin-top: 26px; overflow-x: auto; }
+    .heat-row {
+      display: grid;
+      grid-template-columns: 70px repeat(12, minmax(34px, 1fr));
+      gap: 5px;
+      min-width: 560px;
+    }
+    .topic-heat-row {
+      grid-template-columns: 120px repeat(24, minmax(34px, 1fr));
+      min-width: 980px;
+    }
+    .heat-label { display: flex; align-items: center; color: var(--muted); font-size: 13px; }
+    .heat-month { color: var(--muted); font-size: 11px; text-align: center; }
+    .heat-cell {
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      color: var(--ink);
+      font-size: 11px;
+    }
+    .heat-cell.empty { color: #bbb; background: #f4f1f6; }
+    .topic-row { display: grid; grid-template-columns: 42px 1fr 72px; gap: 10px; align-items: center; margin: 12px 0; }
+    .topic-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .topic-value { text-align: right; color: var(--muted); font-size: 13px; }
+    .topic-cloud { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
+    .topic-card {
+      min-width: 150px;
+      padding: 16px;
+      border: 1px solid #d7c1f3;
+      border-radius: 18px;
+      color: var(--accent);
+      background: var(--soft);
+      text-align: center;
+      cursor: pointer;
+    }
+    .topic-card-label { font-weight: 700; line-height: 1.2; }
+    .topic-card-terms {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.3;
+    }
+    .topic-card-value { margin-top: 6px; color: var(--muted); font-size: 12px; }
+    .topic-card:hover { border-color: var(--accent); box-shadow: 0 6px 18px #6b1bcf22; }
+    .modal-backdrop {
+      position: fixed;
+      z-index: 10;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: #21172d99;
+    }
+    .modal-card {
+      width: min(720px, 100%);
+      max-height: 85vh;
+      overflow: auto;
+      padding: 26px;
+      border-radius: 18px;
+      background: white;
+      box-shadow: 0 22px 70px #0b061255;
+    }
+    .modal-header { display: flex; justify-content: space-between; gap: 16px; }
+    .modal-close { padding: 4px 10px; border: 0; font-size: 22px; }
+    .modal-news { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); }
+    .modal-news-title { font-weight: 700; }
+    .modal-news-meta { margin-top: 4px; color: var(--muted); font-size: 13px; }
+    .comparison { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
+    .comparison-card { padding: 18px; border: 1px solid var(--line); border-radius: 14px; }
+    .comparison-year { color: var(--accent); font-size: 22px; font-weight: 700; }
+    .demo-list { margin-top: 24px; }
+    .demo-item { margin: 16px 0; }
+    .demo-item-header { display: flex; justify-content: space-between; }
+    .future { margin-top: 26px; padding: 18px; border-left: 4px solid #e5e7eb; color: var(--muted); }
+    .llm-note {
+      margin: 18px 0;
+      padding: 10px 14px;
+      border-left: 4px solid var(--accent);
+      color: var(--muted);
+      background: var(--soft);
+      font-size: 13px;
+    }
+    .llm-sources { margin-top: 24px; }
+    .llm-source {
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+    .llm-source-meta { margin-top: 3px; color: var(--muted); }
+    .choice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 22px; }
+    .choice {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--ink);
+      background: white;
+      text-align: left;
+    }
+    .choice.selected, .choice:hover { border-color: var(--accent); background: var(--soft); }
+    .choice.correct { border-color: #198754; background: #e9f7ef; }
+    .choice.incorrect { border-color: #c0392b; background: #fcebea; }
+    .choice:disabled { cursor: default; opacity: 1; }
+    .choice-mark { float: right; font-size: 22px; font-weight: 700; }
+    .choice.correct .choice-mark { color: #198754; }
+    .choice.incorrect .choice-mark { color: #c0392b; }
+    .choice small { display: block; margin-top: 3px; color: var(--muted); }
+    .selection-result { margin-top: 20px; padding: 14px; border-radius: 12px; background: var(--soft); }
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 32px;
+    }
+    button {
+      padding: 9px 15px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      color: var(--accent);
+      background: white;
+      cursor: pointer;
+      font: inherit;
+    }
+    button:hover { background: var(--soft); }
+    button:disabled { cursor: default; opacity: .35; }
+    .progress { color: var(--muted); font-size: 13px; }
+    .error { color: #b42318; }
+    @media (max-width: 700px) {
+      .metrics, .comparison { grid-template-columns: repeat(2, 1fr); }
+      .topic-row { grid-template-columns: 34px 1fr 60px; }
+      .llm-panels { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .metrics, .comparison { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main id="app">Cargando datos…</main>
+
+  <script>
+    const app = document.querySelector("#app");
+    const dataUrl = "./data/app/app_data.json";
+    const projectUrl = "http://recursossociologicos.ar/sociologia4medios";
+    const screenCount = 10;
+    const representativeTopicThreshold = 0.5;
+    let data;
+    let screen = 0;
+    let selectedAuthor = null;
+    let authorSearchMode = "completo";
+    let authorFeedback = null;
+    let authorFeedbackTimer = null;
+
+    const fmt = value => Number(value || 0).toLocaleString("es-AR");
+    const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[char]));
+    const list = value => Array.isArray(value)
+      ? value.filter(item => item !== null && item !== undefined)
+      : [];
+    const metric = (label, value) => `<div class="metric">
+      <span class="metric-label">${esc(label)}</span>
+      <strong class="metric-value">${fmt(value)}</strong>
+    </div>`;
+    const period = d => `${d.periodo.desde} a ${d.periodo.hasta}`;
+
+    function status(text) {
+      return `<div class="status">${esc(text)}</div>`;
+    }
+
+    function navigation() {
+      return `<div class="actions">
+        <button onclick="move(-1)" ${screen === 0 ? "disabled" : ""}>← Anterior</button>
+        <span class="progress">${screen + 1} / ${screenCount}</span>
+        <button onclick="move(1)" ${screen === screenCount - 1 ? "disabled" : ""}>Siguiente →</button>
+      </div>`;
+    }
+
+    function shareUrl() {
+      return projectUrl;
+    }
+
+    async function shareProject() {
+      const shareData = {
+        title: "Sociología en los medios",
+        text: "Sociología en los medios: una exploración del corpus de noticias.",
+        url: shareUrl()
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+        } catch (error) {
+          if (error.name !== "AbortError") {
+            showShareStatus("No se pudo abrir el menú de compartir.");
+          }
+        }
+      } else {
+        await copyShareLink();
+      }
+    }
+
+    async function copyShareLink() {
+      const url = shareUrl();
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch (error) {
+        const input = document.createElement("textarea");
+        input.value = url;
+        input.setAttribute("readonly", "");
+        input.style.position = "fixed";
+        input.style.opacity = "0";
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        input.remove();
+      }
+      showShareStatus("Enlace copiado.");
+    }
+
+    function showShareStatus(message) {
+      const status = document.querySelector("#share-status");
+      if (status) status.textContent = message;
+    }
+
+    function cover() {
+      return `<section class="story">
+        <div class="eyebrow">Corpus bienal · cuatro medios</div>
+        <h1>Sociología en los medios</h1>
+        <p class="lead">Dos años de noticias sobre Sociología en Infobae, Perfil,
+          La Nación y Clarín.</p>
+        <p class="period">${esc(period(data))}</p>
+        ${navigation()}
+      </section>`;
+    }
+
+    function corpusScreen() {
+      const metrics = data.metricas.totales;
+      const media = list(data.metricas.por_medio);
+      const mentions = data.menciones.totales.apariciones;
+      const mediaLabels = {
+        "infobae.com": "Infobae",
+        "perfil.com": "Perfil",
+        "lanacion.com.ar": "La Nación",
+        "clarin.com": "Clarín"
+      };
+      const bars = media.map(item => `<div class="bar-row">
+        <div class="bar-header">
+          <span>${esc(mediaLabels[item.fuente] || item.fuente)}</span>
+          <strong>${item.proporcion}%</strong>
+        </div>
+        <div class="bar-track"><div class="bar-fill"
+          style="width:${item.proporcion}%"></div></div>
+      </div>`).join("");
+
+      return `<section class="story">
+        <div class="eyebrow">El corpus en cifras</div>
+        <h2>Una base de 24 meses</h2>
+        <div class="metrics">
+          ${metric("Noticias", metrics.noticias)}
+          ${metric("Palabras", metrics.palabras)}
+          ${metric("Menciones", mentions)}
+          ${metric("Párrafos", metrics.parrafos)}
+        </div>
+        <div class="panel">
+          <h3>Composición por medio</h3>
+          ${bars}
+        </div>
+        ${navigation()}
+      </section>`;
+    }
+
+    function mentionsScreen() {
+      const mentions = list(data.menciones.por_criterio);
+      const max = Math.max(...mentions.map(item => Number(item.noticias_con_aparicion)), 1);
+      const rows = mentions.map(item => `<div class="mention-row">
+        <div class="mention-label">
+          <span>${esc(item.etiqueta)}</span>
+          <span>${fmt(item.noticias_con_aparicion)} noticias</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill"
+          style="width:${Number(item.noticias_con_aparicion) / max * 100}%"></div></div>
+        <div class="mention-detail">${fmt(item.apariciones)} apariciones ·
+          ${item.porcentaje_noticias}% del corpus</div>
+      </div>`).join("");
+
+      return `<section class="story">
+        <div class="eyebrow">Menciones específicas</div>
+        <h2>"Sociólogo" es la forma más representada</h2>
+        <div class="panel">${rows}</div>
+        ${navigation()}
+      </section>`;
+    }
+
+    function presenceScreen() {
+      const months = ["Ene", "Feb", "Mar", "Abr", "May", "Jun",
+        "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+      const monthly = list(data.metricas.por_mes);
+      const years = [...new Set(monthly.map(item => item.mes.slice(0, 4)))];
+      const values = monthly.map(item => Number(item.noticias));
+      const max = Math.max(...values, 1);
+      const lookup = Object.fromEntries(monthly.map(item => [item.mes, Number(item.noticias)]));
+      const rows = years.map(year => {
+        const cells = months.map((label, index) => {
+          const key = `${year}-${String(index + 1).padStart(2, "0")}`;
+          const value = lookup[key];
+          if (value === undefined) return `<div class="heat-cell empty">–</div>`;
+          const opacity = .12 + (value / max) * .88;
+          return `<div class="heat-cell" title="${key}: ${fmt(value)} noticias"
+            style="background:rgba(107,27,207,${opacity})">${fmt(value)}</div>`;
+        }).join("");
+        return `<div class="heat-row"><div class="heat-label">${year}</div>${cells}</div>`;
+      }).join("");
+
+      return `<section class="story">
+        <div class="eyebrow">Presencia en el tiempo</div>
+        <h2>Una presencia estable en los medios</h2>
+        <div class="heatmap">
+          <div class="heat-row"><div></div>
+            ${months.map(month => `<div class="heat-month">${month}</div>`).join("")}
+          </div>
+          ${rows}
+        </div>
+        ${navigation()}
+      </section>`;
+    }
+
+    function topicRows() {
+      const topics = list(data.stm && data.stm.dominant);
+      const revisions = Object.fromEntries(
+        list(data.stm_etiquetas).map(item => [Number(item.topic), item])
+      );
+      const values = topics.map(item => Number(item.noticias));
+      const min = Math.min(...values, 1);
+      const max = Math.max(...values, 1);
+      const cards = topics.slice(0, 15).map(item => {
+        const revision = revisions[Number(item.topic)] || {};
+        if (revision.omitir === true) return "";
+        const amount = Number(item.noticias);
+        const size = 14 + ((amount - min) / Math.max(max - min, 1)) * 10;
+        const title = revision.titulo_revisado ||
+          item.label || item.terms_5;
+        return `<div class="topic-card" style="font-size:${size}px"
+          role="button" tabindex="0" onclick="openTopic(${Number(item.topic)})"
+          onkeydown="if(event.key === 'Enter' || event.key === ' ') openTopic(${Number(item.topic)})"
+          title="Ver noticias representativas">
+          <div class="topic-card-label">${esc(title)}</div>
+          <div class="topic-card-terms">${esc(item.terms_5 || item.label)}</div>
+          <div class="topic-card-value">${fmt(amount)} noticias · ${item.porcentaje}%</div>
+        </div>`;
+      }).filter(Boolean).join("");
+      return `<div class="topic-cloud">${cards}</div>`;
+    }
+
+    function closeTopic() {
+      const modal = document.querySelector(".modal-backdrop");
+      if (modal) modal.remove();
+    }
+
+    function openTopic(topic) {
+      const item = list(data.stm && data.stm.dominant)
+        .find(value => Number(value.topic) === Number(topic));
+      const revision = list(data.stm_etiquetas)
+        .find(value => Number(value.topic) === Number(topic)) || {};
+      const title = revision.titulo_revisado || item?.label || `Tópico ${topic}`;
+      const news = list(data.stm_representativos)
+        .filter(value => Number(value.topic) === Number(topic) &&
+          Number(value.peso_topic) >= representativeTopicThreshold)
+        .sort((a, b) => Number(a.rank) - Number(b.rank))
+        .slice(0, 10);
+      const rows = news.length ? news.map(value => {
+        const headline = esc(value.titulo || "Sin título");
+        const linkedHeadline = value.url
+          ? `<a href="${esc(value.url)}" target="_blank" rel="noopener">${headline}</a>`
+          : headline;
+        return `<article class="modal-news">
+          <div class="modal-news-title">${linkedHeadline}</div>
+          <div class="modal-news-meta">${esc(value.fuente)} · ${esc(value.fecha)}</div>
+        </article>`;
+      }).join("") : `<p class="muted">No hay noticias representativas disponibles.</p>`;
+
+      closeTopic();
+      document.body.insertAdjacentHTML("beforeend", `<div class="modal-backdrop"
+        onclick="if(event.target === this) closeTopic()">
+        <section class="modal-card" role="dialog" aria-modal="true"
+          aria-label="Noticias representativas">
+          <div class="modal-header">
+            <div>
+          <div class="eyebrow">Noticias representativas · peso de tópico ≥ 0,5</div>
+              <h3>${esc(title)}</h3>
+            </div>
+            <button class="modal-close" onclick="closeTopic()" aria-label="Cerrar">×</button>
+          </div>
+          ${rows}
+          <p class="method-note">Se muestran hasta 10 noticias con peso de
+            tópico igual o mayor a 0,5, ordenadas por representatividad.</p>
+        </section>
+      </div>`);
+    }
+
+    function topicsScreen() {
+      const available = Boolean(data.stm);
+      return `<section class="story">
+        <div class="eyebrow">Temas del corpus</div>
+        <h2>La Sociología habla de muchos temas</h2>
+        <p class="lead">Podés hacer click en un tema para ver noticias
+          representativas.</p>
+        ${available ? `<div class="panel">${topicRows()}</div>` :
+          `<p class="lead">Esta pantalla queda preparada para las asignaciones
+            del modelo STM.</p>`}
+        ${navigation()}
+      </section>`;
+    }
+
+    function classicAuthors() {
+      return list(data.autores_clasicos && data.autores_clasicos.autores)
+        .filter(item => item.nombre && item.frecuencia !== null &&
+          item.frecuencia !== undefined);
+    }
+
+    function classicSurnameAuthors() {
+      return list(data.autores_clasicos && data.autores_clasicos.autores_apellido)
+        .filter(item => item.nombre && item.frecuencia !== null &&
+          item.frecuencia !== undefined);
+    }
+
+    function rankedClassicAuthors() {
+      const surnames = Object.fromEntries(
+        classicSurnameAuthors().map(item => [item.nombre, item])
+      );
+      return classicAuthors().map(item => ({
+        nombre: item.nombre,
+        completo: Number(item.frecuencia),
+        apellido: Number(surnames[item.nombre]?.frecuencia || 0)
+      })).sort((a, b) =>
+        Math.max(b.completo, b.apellido) - Math.max(a.completo, a.apellido) ||
+        String(a.nombre).localeCompare(String(b.nombre), "es")
+      );
+    }
+
+    function chooseAuthor(name) {
+      selectedAuthor = name;
+      const authors = classicAuthors().slice().sort((a, b) =>
+        Number(b.frecuencia) - Number(a.frecuencia) ||
+        String(a.nombre).localeCompare(String(b.nombre), "es")
+      );
+      authorFeedback = {
+        selected: name,
+        correct: name === authors[0]?.nombre
+      };
+      render();
+      if (authorFeedbackTimer) clearTimeout(authorFeedbackTimer);
+      authorFeedbackTimer = setTimeout(() => {
+        authorFeedback = null;
+        screen = 8;
+        render();
+      }, 1000);
+    }
+
+    function chooseAuthorSearchMode(mode) {
+      authorSearchMode = mode;
+      render();
+    }
+
+    function authorInteractionScreen() {
+      const authors = classicAuthors().slice().sort((a, b) =>
+        Number(b.frecuencia) - Number(a.frecuencia) ||
+        String(a.nombre).localeCompare(String(b.nombre), "es")
+      ).slice(0, 5).sort((a, b) =>
+        String(a.nombre).localeCompare(String(b.nombre), "es")
+      );
+      if (!authors.length) {
+        return `<section class="story">
+          ${status("Búsqueda de autores clásicos todavía no ejecutada")}
+          <div class="eyebrow">Una pregunta para recorrer el corpus</div>
+          <h2>¿Qué autor clásico o contemporáneo aparece más?</h2>
+          <p class="lead">Esta pantalla se activará cuando se ejecute la búsqueda
+            del diccionario sobre el corpus completo.</p>
+          ${navigation()}
+        </section>`;
+      }
+      const choices = authors.map(item => {
+        const selected = authorFeedback &&
+          item.nombre === authorFeedback.selected;
+        const state = selected
+          ? (authorFeedback.correct ? "correct" : "incorrect")
+          : "";
+        const mark = selected
+          ? `<span class="choice-mark">${authorFeedback.correct ? "✓" : "✕"}</span>`
+          : "";
+        return `<button class="choice ${state}" ${authorFeedback ? "disabled" : ""}
+          onclick="chooseAuthor('${esc(item.nombre).replace(/'/g, "\\'")}')">
+          <b>${esc(item.nombre)}</b>${mark}
+        </button>`;
+      }).join("");
+      return `<section class="story">
+        <div class="eyebrow">Una pregunta para recorrer el corpus</div>
+        <h2>¿Qué autor clásico o contemporáneo aparece más?</h2>
+        <p class="lead">Elegí una opción y después vemos el resultado del conteo
+          sobre el corpus completo.</p>
+        <div class="choice-grid">${choices}</div>
+        ${navigation()}
+      </section>`;
+    }
+
+    function authorResultsScreen() {
+      const valueKey = authorSearchMode === "apellido" ? "apellido" : "completo";
+      const ranked = rankedClassicAuthors().sort((a, b) =>
+        Number(b[valueKey]) - Number(a[valueKey]) ||
+        String(a.nombre).localeCompare(String(b.nombre), "es")
+      );
+      if (!ranked.length) {
+        return `<section class="story">
+          ${status("Búsqueda de autores clásicos todavía no ejecutada")}
+          <div class="eyebrow">Resultado de la búsqueda</div>
+          <h2>Top de autores clásicos</h2>
+          <p class="lead">Todavía no hay resultados para mostrar.</p>
+          ${navigation()}
+        </section>`;
+      }
+      const max = Math.max(...ranked.map(item => item[valueKey]), 1);
+      const rows = ranked.map(item => `<div class="author-chart-row">
+        <div class="author-chart-name">
+          <span>${esc(item.nombre)}</span>
+        </div>
+        <div class="author-bar-line">
+          <div class="author-bar-track"><div class="author-bar-fill ${valueKey}"
+            style="width:${item[valueKey] / max * 100}%"></div></div>
+          <span>${fmt(item[valueKey])}</span>
+        </div>
+      </div>`).join("");
+      return `<section class="story">
+        <div class="eyebrow">Autores clásicos</div>
+        <h2>Los clásicos nos siguen interpelando</h2>
+        <div class="panel">
+          <div class="author-toggle">
+            <button class="${authorSearchMode === "completo" ? "active" : ""}"
+              onclick="chooseAuthorSearchMode('completo')">
+              Nombre completo
+            </button>
+            <button class="${authorSearchMode === "apellido" ? "active" : ""}"
+              onclick="chooseAuthorSearchMode('apellido')">
+              Apellido
+            </button>
+          </div>
+          <div class="author-chart">${rows}</div>
+        </div>
+        <p class="method-note">Método: dos búsquedas literales independientes
+          sobre el corpus completo de
+          ${fmt(data.autores_clasicos.documentos_corpus)} documentos: nombre
+          completo y apellido. La frecuencia cuenta menciones encontradas y el
+          resultado no utiliza LLM.</p>
+        ${navigation()}
+      </section>`;
+    }
+
+    function openAuthorList() {
+      const authors = rankedClassicAuthors();
+      const rows = authors.map(item =>
+        `<div class="modal-news"><div class="modal-news-title">
+          ${esc(item.nombre)} · nombre completo: ${fmt(item.completo)}
+          · apellido: ${fmt(item.apellido)}
+        </div></div>`).join("");
+      closeTopic();
+      document.body.insertAdjacentHTML("beforeend", `<div class="modal-backdrop"
+        onclick="if(event.target === this) closeTopic()">
+        <section class="modal-card" role="dialog" aria-modal="true">
+          <div class="modal-header"><div>
+            <div class="eyebrow">Lista completa</div>
+            <h3>Autores clásicos</h3>
+          </div><button class="modal-close" onclick="closeTopic()"
+            aria-label="Cerrar">×</button></div>
+          ${rows}
+        </section>
+      </div>`);
+    }
+
+    function llmNotice() {
+      const llm = data.llm;
+      if (!llm) {
+        return status("Análisis LLM todavía no disponible");
+      }
+      return `<div class="llm-note">Análisis LLM realizado sobre una
+        submuestra de <b>${fmt(llm.documentos_validos || llm.documentos_muestra)}</b>
+        documentos.</div>`;
+    }
+
+    function countItems(items, labelKey) {
+      return list(items).filter(item =>
+        item && item[labelKey] !== null && item[labelKey] !== undefined &&
+        item[labelKey] !== "" && item.frecuencia !== null &&
+        item.frecuencia !== undefined &&
+        Number.isFinite(Number(item.frecuencia))
+      ).slice().sort((a, b) =>
+        Number(b.frecuencia) - Number(a.frecuencia) ||
+        String(a[labelKey]).localeCompare(String(b[labelKey]), "es")
+      );
+    }
+
+    function llmBars(items, labelKey, dimension, title) {
+      const values = countItems(items, labelKey);
+      const max = Math.max(...values.map(item => Number(item.frecuencia)), 1);
+      if (!values.length) {
+        return `<p class="muted">Todavía no hay resultados válidos para esta dimensión.</p>`;
+      }
+      const top = values.slice(0, 10);
+      return `<div class="demo-list">${top.map(item => `
+        <div class="demo-item">
+          <div class="demo-item-header">
+            <span>${esc(item[labelKey])}</span>
+            <strong>${fmt(item.frecuencia)}</strong>
+          </div>
+          <div class="bar-track"><div class="bar-fill"
+            style="width:${Number(item.frecuencia) / max * 100}%"></div></div>
+        </div>`).join("")}</div>
+        ${values.length > 10 ? `<button class="secondary-button"
+          onclick="openLlmList('${dimension}', '${labelKey}', '${esc(title)}')">
+          Ver la lista completa
+        </button>` : ""}`;
+    }
+
+    function openLlmList(dimension, labelKey, title) {
+      let values = data.llm && data.llm.dimensiones
+        ? data.llm.dimensiones[dimension] : [];
+      if (dimension === "roles") {
+        values = list(values).map(item => ({
+          ...item,
+          rol: roleLabels[item.rol] || item.rol
+        }));
+      }
+      values = countItems(values, labelKey);
+      const rows = values.map(item =>
+        `<div class="modal-news"><div class="modal-news-title">
+          ${esc(item[labelKey])} (${fmt(item.frecuencia)})
+        </div></div>`).join("");
+      closeTopic();
+      document.body.insertAdjacentHTML("beforeend", `<div class="modal-backdrop"
+        onclick="if(event.target === this) closeTopic()">
+        <section class="modal-card" role="dialog" aria-modal="true">
+          <div class="modal-header"><div>
+            <div class="eyebrow">Lista completa</div>
+            <h3>${esc(title)}</h3>
+          </div><button class="modal-close" onclick="closeTopic()"
+            aria-label="Cerrar">×</button></div>
+          ${rows}
+        </section>
+      </div>`);
+    }
+
+    function llmScreen(title, dimension, labelKey) {
+      const llm = data.llm;
+      const items = llm && llm.dimensiones ? llm.dimensiones[dimension] : [];
+      return `<section class="story">
+        <div class="eyebrow">Análisis de la submuestra</div>
+        <h2>${esc(title)}</h2>
+        ${llmNotice()}
+        <div class="panel">${llmBars(items, labelKey, dimension, title)}</div>
+        ${navigation()}
+      </section>`;
+    }
+
+    const roleLabels = {
+      persona_citada: "Sociólogo/a citado/a",
+      entrevistado: "Sociólogo/a entrevistado/a",
+      experto_consultado: "Sociólogo/a experto/a consultado/a",
+      expertos_consultado: "Sociólogo/a experto/a consultado/a",
+      otro: "Otro rol / No es claro",
+      persona_mencionada: "Sociólogo/a mencionado/a",
+      autor: "Sociólogo/a autor/a",
+      protagonista: "Sociólogo/a protagonista"
+    };
+
+    function peopleRolesScreen() {
+      const dimensions = data.llm && data.llm.dimensiones
+        ? data.llm.dimensiones : {};
+      const roles = list(dimensions.roles).map(item => ({
+        ...item,
+        rol: roleLabels[item.rol] || item.rol
+      }));
+      return `<section class="story">
+        <div class="eyebrow">Análisis de la submuestra</div>
+        <h2>Hay muchas voces y roles en la Sociología</h2>
+        ${llmNotice()}
+        <div class="llm-panels">
+        <div class="panel">
+          <h3>Sociólogos y sociólogas mencionados</h3>
+          ${llmBars(dimensions.sociologos, "nombre", "sociologos",
+            "Sociólogos y sociólogas mencionados")}
+        </div>
+        <div class="panel">
+          <h3>Roles</h3>
+          ${llmBars(roles, "rol", "roles", "Roles")}
+        </div>
+        </div>
+        ${navigation()}
+      </section>`;
+    }
+
+    function aboutScreen() {
+      return `<section class="story">
+        <div class="eyebrow">Sobre este proyecto</div>
+        <h2>Sociología en los medios</h2>
+        <p class="lead">Análisis de noticias de cuatro medios digitales argentinos que incluyen menciones a la Sociología.</p>
+
+        <p><b>Proyecto:</b>
+          Sociólogo/as en tecnologías digitales. Trayectorias, jurisdicciones e identidades. <br />
+          Licenciatura en Sociología, Universidad de Flores (UFLO), Argentina.</p>
+        <p><b>Contacto:</b>
+          <a href="mailto:gaston.becerra@uflouniversidad.edu.ar">
+            gaston.becerra@uflouniversidad.edu.ar
+          </a></p>
+
+        <p>Repositorio de Recursos Sociológicos abiertos:
+          <a href="https://www.recursossociologicos.ar" target="_blank"
+            rel="noopener">recursossociologicos.ar</a></p>
+
+            <div>
+              <h3>Corpus</h3>
+          <p>El criterio de búsqueda fue <code>Sociolog*</code>, que alcanza las
+            formas Sociología, Sociólogo/a y Sociológico/a.</p>
+            <ul>
+              <li>4.145 documentos;</li>
+              <li>4 medios: Infobae, Perfil, La Nación y Clarín.</li>
+            </ul>
+            
+          <p><b>Información metodológica:</b>
+            <a href="https://github.com/gastonbecerra/socio-medios-wrapped/blob/master/METODOLOGIA.md"
+              target="_blank" rel="noopener">ver metodología en el repositorio</a></p>
+        </div>
+        <div class="share-box">
+          <h3>Compartir este proyecto</h3>
+          <p>Difundí esta exploración sobre la presencia de la Sociología en los medios.</p>
+          <div class="share-actions">
+            <button onclick="shareProject()">Compartir</button>
+            <button onclick="copyShareLink()">Copiar enlace</button>
+            <a href="https://wa.me/?text=${encodeURIComponent("Sociología en los medios " + shareUrl())}"
+              target="_blank" rel="noopener">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=${encodeURIComponent("Sociología en los medios")}&url=${encodeURIComponent(shareUrl())}"
+              target="_blank" rel="noopener">X</a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl())}"
+              target="_blank" rel="noopener">Facebook</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl())}"
+              target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:?subject=${encodeURIComponent("Sociología en los medios")}&body=${encodeURIComponent("Te comparto este proyecto: " + shareUrl())}">
+              Correo</a>
+          </div>
+          <p id="share-status" class="share-status" aria-live="polite"></p>
+        </div>
+        ${navigation()}
+      </section>`;
+    }
+
+    function render() {
+      const screens = [
+        cover,
+        corpusScreen,
+        presenceScreen,
+        mentionsScreen,
+        topicsScreen,
+         peopleRolesScreen,
+         () => llmScreen(
+           "Y muchos lugares donde se hacen Sociología",
+           "instituciones",
+           "nombre"
+        ),
+        authorInteractionScreen,
+        authorResultsScreen,
+        aboutScreen
+      ];
+      app.innerHTML = screens[screen]();
+    }
+
+    function move(direction) {
+      screen = Math.max(0, Math.min(screenCount - 1, screen + direction));
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "ArrowRight") move(1);
+      if (event.key === "ArrowLeft") move(-1);
+    });
+
+    fetch(dataUrl, { cache: "no-store" })
+      .then(response => {
+        if (!response.ok) throw new Error("No se pudo cargar app_data.json");
+        return response.json();
+      })
+      .then(json => {
+        data = json;
+        render();
+      })
+      .catch(error => {
+        app.innerHTML = `<section class="story error">
+          <h1>No se pudieron cargar los datos</h1>
+          <p>${esc(error.message)}</p>
+        </section>`;
+      });
+  </script>
+</body>
+</html>
