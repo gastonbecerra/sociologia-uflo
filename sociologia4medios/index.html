@@ -396,6 +396,17 @@
     button:hover { background: var(--soft); }
     button:disabled { cursor: default; opacity: .35; }
     .progress { color: var(--muted); font-size: 13px; }
+    .site-footer {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+    .site-footer a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
     .error { color: #b42318; }
     @media (max-width: 700px) {
       .metrics, .comparison { grid-template-columns: repeat(2, 1fr); }
@@ -465,7 +476,11 @@
         <button onclick="move(-1)" ${screen === 0 ? "disabled" : ""}>← Anterior</button>
         <span class="progress">${screen + 1} / ${screenCount}</span>
         <button onclick="move(1)" ${screen === screenCount - 1 ? "disabled" : ""}>Siguiente →</button>
-      </div>`;
+      </div>
+      <footer class="site-footer">
+        <a href="https://www.recursossociologicos.ar" target="_blank"
+          rel="noopener">Licenciatura en Sociología UFLO / recursossociologicos.ar</a>
+      </footer>`;
     }
 
     function shareUrl() {
