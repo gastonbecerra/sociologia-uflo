@@ -116,6 +116,51 @@
   color: #3a007a;
 }
 
+.wrapped-lightbox {
+  max-width: min(95vw, 1000px);
+  max-height: 95vh;
+  padding: 0;
+  border: 0;
+  border-radius: .5rem;
+  background: #fff;
+}
+
+.wrapped-lightbox::backdrop {
+  background: rgba(20, 10, 35, .88);
+}
+
+.wrapped-lightbox-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: .5rem;
+}
+
+.wrapped-lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(95vh - 4rem);
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.wrapped-lightbox-close {
+  padding: .5rem .75rem;
+  border: 0;
+  background: #fff;
+  color: #3a007a;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wrapped-lightbox-close:focus-visible {
+  outline: 3px solid #6b1bcf;
+  outline-offset: -3px;
+}
+
 @media (max-width: 600px) {
   .wrapped-intro,
   .wrapped-gallery {
