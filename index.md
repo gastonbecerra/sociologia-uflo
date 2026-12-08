@@ -392,6 +392,8 @@ Aquí linkeamos a nuestros proyectos de investigación (completos, con marco te�
 
 Generamos herramientas de código abierto para asistir a distintos momentos de la investigación social. Algunos de estos desarrollos son:
 
+- [La Sociología en los medios digitales argentinos](/sociologia4medios/) - Analizamos 4.145 noticias de Infobae, Perfil, La Nación y Clarín para ver de qué temas habla la Sociología en la prensa, a quiénes consultan los medios y qué lugar les dan en sus notas.
+
 - [Nuestra IA](/nuestra-ia/) - Casuística regional de inteligencia artificial: un repositorio de casos latinoamericanos para explorar usos, riesgos y promesas, comparar países y consultar sus fuentes.
 
 - [minCaqdasR](https://github.com/gastonbecerra/mincaqdasr) **(en desarrollo!)**  - Herramienta para análisis cualitativo (CAQDAS), diseñada para asistir en la tarea de codificar o anotar un corpus de documentos o fragmentos de los mismos, a través de una interfaz gráfica (GUI) que corre en cualquier navegador que tenga JavaScript habilitado, y que se puede vincular con R.
