@@ -2,6 +2,61 @@
 ---
 @import 'jekyll-theme-cayman';
 
+/* Acceso al resumen anual */
+.wrapped-home {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 0 0 2.5rem;
+  padding: 1rem;
+  border: 1px solid #e4d8f3;
+  border-radius: .75rem;
+  background: #f8f4fc;
+}
+
+.wrapped-home-image {
+  flex: 0 0 45%;
+}
+
+.wrapped-home-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .4rem;
+}
+
+.wrapped-home-content p {
+  margin: 0 0 .8rem;
+}
+
+.main-content .wrapped-home-button {
+  display: inline-block;
+  padding: .55rem .85rem;
+  border-radius: .5rem;
+  background: #5b21b6;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.main-content .wrapped-home-button:hover {
+  background: #3a007a;
+  color: #fff;
+}
+
+.wrapped-home a:focus-visible {
+  outline: 3px solid #6b1bcf;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .wrapped-home {
+    flex-direction: column;
+    align-items: stretch;
+    gap: .85rem;
+  }
+}
+
 /* ================================
    Base / layout
 ================================ */

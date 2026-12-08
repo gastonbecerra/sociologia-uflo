@@ -11,6 +11,15 @@ image: ./assets/images/iso_cuadrado_blanco.jpg
   </a>
 </div>
 
+<section class="wrapped-home" aria-label="Sociología UFLO Wrapped 2026">
+  <a class="wrapped-home-image" href="{{ '/wrapped2026/' | relative_url }}" aria-label="Explorar Sociología UFLO Wrapped 2026">
+    <img src="{{ '/assets/images/wrapped2026/banner.webp' | relative_url }}" alt="Sociología UFLO Wrapped 2026" width="1774" height="887">
+  </a>
+  <div class="wrapped-home-content">
+    <p>Un recorrido por las actividades, encuentros y recursos que compartimos durante el año.</p>
+    <a class="wrapped-home-button" href="{{ '/wrapped2026/' | relative_url }}">Explorar el Wrapped</a>
+  </div>
+</section>
 
 # Recursos Abiertos
 
