@@ -1,0 +1,140 @@
+.wrapped {
+  color: #283046;
+}
+
+.wrapped-back {
+  font-size: .9rem;
+  margin-bottom: 2rem;
+}
+
+.wrapped-intro {
+  display: grid;
+  grid-template-columns: 1fr minmax(230px, 42%);
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.wrapped-intro h1 {
+  line-height: 1.12;
+  margin-top: .4rem;
+}
+
+.wrapped-kicker {
+  color: #6b1bcf;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.wrapped-image-link {
+  display: block;
+  border-radius: .6rem;
+}
+
+.wrapped-image-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+.wrapped-image-link:focus-visible,
+.wrapped-button:focus-visible {
+  outline: 3px solid #6b1bcf;
+  outline-offset: 4px;
+}
+
+.wrapped-cover {
+  box-shadow: 0 12px 30px rgba(58, 0, 122, .18);
+}
+
+.wrapped-section {
+  margin: 4rem 0;
+}
+
+.wrapped-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.wrapped-gallery figure {
+  margin: 0;
+}
+
+.wrapped-gallery figcaption {
+  margin-top: .6rem;
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.wrapped-feature {
+  margin: 2rem 0;
+  padding: 2rem;
+  background: #f5f0fc;
+  border-left: 4px solid #6b1bcf;
+  border-radius: .5rem;
+}
+
+.wrapped-feature h2 {
+  margin-top: .4rem;
+}
+
+.wrapped-degree {
+  background: #f1f8f8;
+  border-color: #157878;
+}
+
+.wrapped-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.wrapped-button,
+.main-content .wrapped-button {
+  display: inline-block;
+  padding: .7rem 1rem;
+  border: 2px solid #5b21b6;
+  border-radius: .5rem;
+  background: #5b21b6;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.main-content .wrapped-button:hover {
+  background: #3a007a;
+  border-color: #3a007a;
+  color: #fff;
+}
+
+.main-content .wrapped-button-secondary {
+  background: transparent;
+  color: #3a007a;
+}
+
+@media (max-width: 600px) {
+  .wrapped-intro,
+  .wrapped-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .wrapped-intro {
+    gap: 1.5rem;
+  }
+
+  .wrapped-cover {
+    max-width: 420px;
+  }
+
+  .wrapped-section {
+    margin: 3rem 0;
+  }
+
+  .wrapped-feature {
+    padding: 1.25rem;
+  }
+}
