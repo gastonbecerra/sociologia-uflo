@@ -38,7 +38,7 @@
   descripcion: Cómo construir prompts con ChatGPT. Material para Sociología de la IA.
   lenguaje: ChatGPT
   categorias: [chatgpt, ia]
-  url: downloads/material%20chatgpt.pdf
+  url: tutorials/material%20chatgpt.pdf
 
 - id: tut-007
   titulo: Primeros pasos en análisis de datos para ciencias sociales con R

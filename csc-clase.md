@@ -68,7 +68,7 @@ En este contexto, el *webscraping* se volvió una técnica relevante para las ci
 
 Un ejemplo de este tipo de técnicas podría ser que intentemos hacer un *webscraping* de los [discursos que se publican en el sitio web de Casa Rosada](https://www.casarosada.gob.ar/informacion/discursos). 
 
-[Ejemplo sencillo usado en la clase](/assets/materiales/webscraping-simple.r)
+[Ejemplo sencillo usado en la clase](/tutorials/webscraping-simple.r)
 
 [Tutorial completo de webscraping con R](https://gastonbecerra.github.io/scraping-casa-rosada/)
 
