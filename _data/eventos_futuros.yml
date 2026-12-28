@@ -257,3 +257,14 @@
   descripcion: "Taller sociológico de verano, del jueves 4 de febrero al jueves 4 de marzo de 2027. Actividad virtual, participativa y gratuita."
   formulario: "https://docs.google.com/forms/d/e/1FAIpQLScgeR6S9ouDs5TBwfEiu07C-KmSWq_Tf6oaocZk5HVwhAJ3Aw/viewform?usp=publish-editor"
   tags: ["Sociología"]
+
+
+- titulo: "Convocatoria a Dossier - Sociólogo/as en tecnologías digitales"
+  fecha: "2027-03-15"
+  hora: "00:00–00:00"
+  modalidad: "Virtual y gratuito"
+  lugar: "UFLO Virtual"
+  arancel: "gratuito"
+  descripcion: "¿Trabajás en datos, IA, UX, consultoría o gestión tecnológica? Te envitamos a compartir tu experiencia en un dossier de Desarrollos en Ciencias Sociales Computacionales."
+  formulario: "https://revistadesarrollos.uflo.edu.ar/index.php/RDCSC/announcement/view/2"
+  tags: ["Sociología"]
